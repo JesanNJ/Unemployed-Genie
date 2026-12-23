@@ -85,9 +85,14 @@ export function SettingsPanel() {
           <input
             type="text"
             value={llmConfig.baseUrl}
+            readOnly={llmConfig.provider !== "custom"}
             onChange={(e) => setLlmConfig({ baseUrl: e.target.value })}
             placeholder="https://api.openai.com/v1"
-            className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs"
+            className={`w-full border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs ${
+              llmConfig.provider !== "custom"
+                ? "bg-slate-200/60 dark:bg-slate-900/50 text-slate-400 cursor-not-allowed"
+                : "bg-white dark:bg-slate-950"
+            }`}
           />
         </div>
 
@@ -98,7 +103,7 @@ export function SettingsPanel() {
             value={llmConfig.model}
             onChange={(e) => setLlmConfig({ model: e.target.value })}
             placeholder="gpt-4o"
-            className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs"
+            className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-sky-500"
           />
         </div>
 

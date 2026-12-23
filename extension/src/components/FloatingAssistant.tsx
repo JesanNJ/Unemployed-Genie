@@ -9,10 +9,11 @@ export function FloatingAssistant() {
       {floatingOpen ? (
         <div className="w-60 rounded-2xl border border-sky-500/30 bg-white/95 dark:bg-layz-surface/95 backdrop-blur p-3 shadow-xl text-xs space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="font-semibold text-sky-400 flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5" /> LAYZ Pulse
+            <span className="font-semibold text-[#7CE8FF] flex items-center gap-1.5">
+              <img src="/unemployed_genie_logo.jpg" alt="Genie" className="w-4 h-4 rounded-full object-cover" />
+              <span className="font-genie-serif">Unemployed</span> <span className="font-genie-sans">Genie</span>
             </span>
-            <button onClick={() => setFloatingOpen(false)} className="text-slate-400 hover:text-slate-200">
+            <button onClick={() => setFloatingOpen(false)} className="text-slate-300 hover:text-white">
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -24,10 +25,10 @@ export function FloatingAssistant() {
       ) : (
         <button
           onClick={() => setFloatingOpen(true)}
-          className="h-9 w-9 rounded-full bg-gradient-to-br from-sky-400 to-indigo-500 text-white shadow-lg shadow-sky-500/30 flex items-center justify-center hover:scale-105 transition"
-          title="LAYZ Floating Assistant"
+          className="h-10 w-10 rounded-full border border-white/30 shadow-lg shadow-sky-400/40 overflow-hidden hover:scale-105 transition"
+          title="Unemployed Genie"
         >
-          <Sparkles className="w-4 h-4" />
+          <img src="/unemployed_genie_logo.jpg" alt="Unemployed Genie" className="h-full w-full object-cover" />
         </button>
       )}
     </div>

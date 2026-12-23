@@ -16,9 +16,15 @@ let recognition: SpeechRecognitionInstance | null = null;
 export function speakText(text: string) {
   if (!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
+  if (window.speechSynthesis.paused) {
+    window.speechSynthesis.resume();
+  }
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.rate = 1.05;
   utterance.pitch = 1.0;
+  const voices = window.speechSynthesis.getVoices();
+  const preferred = voices.find((v) => v.lang.startsWith("en"));
+  if (preferred) utterance.voice = preferred;
   window.speechSynthesis.speak(utterance);
 }
 
@@ -28,7 +34,7 @@ export function stopSpeaking() {
   }
 }
 
-export function startVoiceRecognition(onTranscript: (text: string) => void) {
+export async function startVoiceRecognition(onTranscript: (text: string) => void) {
   const SpeechRecognitionCtor =
     (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
   if (!SpeechRecognitionCtor) {
@@ -36,7 +42,18 @@ export function startVoiceRecognition(onTranscript: (text: string) => void) {
     return;
   }
 
-  stopSpeaking(); // Voice interruption support
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream.getTracks().forEach((t) => t.stop());
+  } catch {
+    useLayzStore
+      .getState()
+      .addMessage("system", "Microphone permission denied. Allow microphone access in Chrome settings.");
+    useLayzStore.getState().setIsListening(false);
+    return;
+  }
+
+  stopSpeaking();
   recognition = new SpeechRecognitionCtor() as SpeechRecognitionInstance;
   recognition.continuous = false;
   recognition.interimResults = false;
@@ -49,8 +66,11 @@ export function startVoiceRecognition(onTranscript: (text: string) => void) {
     }
   };
 
-  recognition.onerror = () => {
+  recognition.onerror = (event: any) => {
     useLayzStore.getState().setIsListening(false);
+    if (event?.error && event.error !== "aborted") {
+      useLayzStore.getState().addMessage("system", `Mic error: ${event.error}`);
+    }
   };
 
   recognition.onend = () => {

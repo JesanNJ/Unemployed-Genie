@@ -6,6 +6,7 @@ import { MemoryInspector } from "../components/MemoryInspector";
 import { SettingsPanel } from "../components/SettingsPanel";
 import { ConfirmationModal } from "../components/ConfirmationModal";
 import { FloatingAssistant } from "../components/FloatingAssistant";
+import { BackgroundCanvas } from "../components/BackgroundCanvas";
 import { useLayzStore } from "../store/useLayzStore";
 import { wsClient } from "../services/websocket";
 
@@ -30,16 +31,19 @@ export default function App() {
   }, []);
 
   return (
-    <div className="flex flex-col h-screen w-full bg-slate-50 dark:bg-layz-bg text-slate-900 dark:text-slate-100 overflow-hidden">
-      <Header />
-      <main className="flex-1 overflow-hidden relative">
-        {activeTab === "chat" && <ChatPanel />}
-        {activeTab === "dashboard" && <ExecutionDashboard />}
-        {activeTab === "memory" && <MemoryInspector />}
-        {activeTab === "settings" && <SettingsPanel />}
-        <FloatingAssistant />
-      </main>
-      <ConfirmationModal />
+    <div className="relative flex flex-col h-screen w-full bg-genie-gradient text-[#E6F7FF] overflow-hidden">
+      <BackgroundCanvas />
+      <div className="relative z-10 flex flex-col h-full w-full">
+        <Header />
+        <main className="flex-1 overflow-hidden relative">
+          {activeTab === "chat" && <ChatPanel />}
+          {activeTab === "dashboard" && <ExecutionDashboard />}
+          {activeTab === "memory" && <MemoryInspector />}
+          {activeTab === "settings" && <SettingsPanel />}
+          <FloatingAssistant />
+        </main>
+        <ConfirmationModal />
+      </div>
     </div>
   );
 }

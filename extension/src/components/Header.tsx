@@ -8,22 +8,25 @@ export function Header() {
   const isPaused = agentState.phase === "PAUSED";
 
   return (
-    <header className="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-layz-surface/90 backdrop-blur px-3 py-2.5">
+    <header className="border-b border-white/15 bg-[#003d8f]/60 backdrop-blur-md px-3 py-2.5 text-[#D6F2FF]">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="h-7 w-7 rounded-lg bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-white font-bold text-xs shadow-md shadow-sky-500/20">
-            L
-          </div>
+        <div className="flex items-center gap-2.5">
+          <img
+            src="/unemployed_genie_logo.jpg"
+            alt="Unemployed Genie"
+            className="h-8 w-8 rounded-lg object-cover shadow-md shadow-sky-400/30 border border-white/25"
+          />
           <div>
-            <div className="flex items-center gap-1.5">
-              <span className="font-semibold text-sm tracking-tight">LAYZ AI</span>
+            <div className="flex items-center gap-1.5 leading-none">
+              <span className="font-genie-serif text-xs text-[#D6F2FF]">Unemployed ✦</span>
+              <span className="font-genie-sans text-sm tracking-tight text-white">Genie</span>
               <span
-                className={`h-2 w-2 rounded-full ${connected ? "bg-emerald-400" : "bg-rose-500"}`}
+                className={`h-2 w-2 rounded-full ${connected ? "bg-emerald-400" : "bg-rose-400"}`}
                 title={connected ? "Backend Connected" : "Backend Disconnected"}
               />
             </div>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-none">
-              You Think It. LAYZ Does It.
+            <p className="text-[10px] text-sky-200/80 leading-none mt-0.5">
+              Autonomous Web Intelligence
             </p>
           </div>
         </div>

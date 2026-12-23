@@ -60,7 +60,7 @@ export const useLayzStore = create<LayzStore>((set) => ({
     {
       id: "welcome",
       role: "assistant",
-      content: "LAYZ AI online. You Think It. LAYZ Does It. What would you like me to accomplish?",
+      content: "Unemployed Genie ✦ online. Tell me what you want to accomplish on the web.",
       timestamp: new Date().toLocaleTimeString(),
     },
   ],

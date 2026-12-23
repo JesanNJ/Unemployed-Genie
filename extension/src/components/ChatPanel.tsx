@@ -47,9 +47,31 @@ export function ChatPanel() {
             <span className="text-[10px] text-slate-400 mt-0.5 px-1">{m.timestamp}</span>
           </div>
         ))}
+
+        {!["IDLE", "COMPLETED", "ERROR", "PAUSED"].includes(agentState.phase) && (
+          <div className="flex items-start">
+            <div className="bg-slate-800/80 border border-white/15 rounded-2xl rounded-bl-none px-3.5 py-2.5 flex items-center gap-1.5 shadow-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#7CE8FF] animate-bounce [animation-delay:-0.3s]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#7CE8FF] animate-bounce [animation-delay:-0.15s]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#7CE8FF] animate-bounce" />
+            </div>
+          </div>
+        )}
       </div>
 
-      <div className="border-t border-slate-200 dark:border-slate-800 p-2.5 bg-white/70 dark:bg-layz-surface/80">
+      <div className="border-t border-white/15 p-2.5 bg-[#003d8f]/60 backdrop-blur-md">
+        {isListening && (
+          <div className="mb-2 flex items-center justify-center gap-2 rounded-lg bg-[#7CE8FF]/15 border border-[#7CE8FF]/40 py-1.5 px-3 text-xs text-[#7CE8FF]">
+            <div className="flex items-center gap-0.5 h-3.5">
+              <span className="w-0.5 h-2 bg-[#7CE8FF] rounded-full animate-pulse" />
+              <span className="w-0.5 h-3.5 bg-[#7CE8FF] rounded-full animate-bounce [animation-delay:-0.2s]" />
+              <span className="w-0.5 h-2.5 bg-[#7CE8FF] rounded-full animate-bounce [animation-delay:-0.1s]" />
+              <span className="w-0.5 h-3.5 bg-[#7CE8FF] rounded-full animate-bounce" />
+              <span className="w-0.5 h-2 bg-[#7CE8FF] rounded-full animate-pulse" />
+            </div>
+            <span className="font-medium">Listening... speak now</span>
+          </div>
+        )}
         <div className="flex items-center justify-between mb-1.5 px-1">
           <span className="text-[10px] font-medium uppercase tracking-wider text-sky-400">
             Phase: {agentState.phase}
@@ -85,8 +107,8 @@ export function ChatPanel() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSend()}
-            placeholder="Tell LAYZ AI what to do..."
-            className="flex-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-sky-500"
+            placeholder="Ask Unemployed Genie anything..."
+            className="flex-1 bg-[#002f6c]/70 border border-white/20 text-white placeholder-sky-200/60 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-[#7CE8FF]"
           />
 
           <button

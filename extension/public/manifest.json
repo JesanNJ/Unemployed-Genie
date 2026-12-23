@@ -1,8 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "LAYZ AI – Autonomous Web Intelligence",
+  "name": "Unemployed Genie – Autonomous Web Intelligence",
   "version": "1.0.0",
-  "description": "You Think It. LAYZ Does It. Autonomous Agentic AI for dynamic web reasoning and task execution.",
+  "description": "Unemployed Genie: Autonomous Agentic AI for dynamic web reasoning and task execution.",
+  "icons": {
+    "16": "logo_background_erased.png",
+    "48": "logo_background_erased.png",
+    "128": "logo_background_erased.png"
+  },
   "permissions": [
     "activeTab",
     "tabs",
@@ -22,7 +27,8 @@
     "default_path": "src/sidepanel/index.html"
   },
   "action": {
-    "default_title": "Open LAYZ AI"
+    "default_title": "Open Unemployed Genie",
+    "default_icon": "logo_background_erased.png"
   },
   "content_scripts": [
     {

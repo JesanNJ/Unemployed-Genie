@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+.bg-genie-gradient {
+  background: radial-gradient(circle at 0% 100%, #7ce8ff 0%, #0099ff 24%, #0052b4 58%, #003d8f 100%);
+}
+
+.font-genie-serif {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-style: italic;
+}
+
+.font-genie-sans {
+  font-family: "Inter", "Arial Black", system-ui, sans-serif;
+  font-weight: 800;
+}
+
 ::-webkit-scrollbar {
   width: 5px;
   height: 5px;
